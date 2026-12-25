@@ -16,7 +16,7 @@ def handle_event(event, mouse_pos):
 
 
 def draw(screen, font, title_font, mouse_pos):
-  title_surf = title_font.render("AIM LAB", True, settings.TARGET_COLOR)
+  title_surf = title_font.render("YUKI's AIM LAB", True, settings.TARGET_COLOR)
   screen.blit(
       title_surf, (settings.WIDTH // 2 - title_surf.get_width() // 2, 140)
   )
