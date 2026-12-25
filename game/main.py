@@ -1,6 +1,6 @@
 import asyncio
 import pygame
-from scenes import home, result
+from scenes import home, result, settings_menu
 from scenes.game import GameScene
 import settings
 
@@ -20,8 +20,12 @@ async def main():
 
   running = True
   while running:
-    screen.fill(settings.BG_COLOR)
+    # 設定された背景色で塗りつぶす
+    screen.fill(settings.get_bg_color())
     mouse_pos = pygame.mouse.get_pos()
+
+    # プレイ中だけ標準のマウスカーソルを隠す
+    pygame.mouse.set_visible(state != "playing")
 
     for event in pygame.event.get():
       if event.type == pygame.QUIT:
@@ -30,12 +34,21 @@ async def main():
       if state == "home":
         selected = home.handle_event(event, mouse_pos)
         if selected:
-          last_mode_name, last_play_area = selected
-          current_game = GameScene(last_mode_name, last_play_area)
-          state = "playing"
+          action, mode_name, play_area = selected
+          if action == "play":
+            last_mode_name, last_play_area = mode_name, play_area
+            current_game = GameScene(last_mode_name, last_play_area)
+            state = "playing"
+          elif action == "settings":
+            state = "settings"
+
+      elif state == "settings":
+        action = settings_menu.handle_event(event, mouse_pos)
+        if action == "home":
+          state = "home"
 
       elif state == "playing" and current_game is not None:
-        action = current_game.handle_event(event, mouse_pos)
+        action = current_game.handle_event(event)
         if action == "home":
           state = "home"
 
@@ -47,8 +60,12 @@ async def main():
         elif action == "home":
           state = "home"
 
+    # 画面描画
     if state == "home":
       home.draw(screen, font, title_font, mouse_pos)
+
+    elif state == "settings":
+      settings_menu.draw(screen, font, title_font, mouse_pos)
 
     elif state == "playing" and current_game is not None:
       if current_game.get_remaining_time() == 0:
