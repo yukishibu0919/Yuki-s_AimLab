@@ -14,6 +14,8 @@ def handle_event(event, mouse_pos):
       return ("play", "Fullscreen", settings.FULLSCREEN_AREA)
     elif btn_settings.collidepoint(mouse_pos):
       return ("settings", None, None)
+    elif btn_multi.collidepoint(mouse_pos):
+      return ("multi", None, None)
   return None
 
 
@@ -28,6 +30,7 @@ def draw(screen, font, title_font, mouse_pos):
       (btn_window, "Window Mode"),
       (btn_fullscreen, "Fullscreen Mode"),
       (btn_settings, "Settings"),
+      (btn_multi, "1v1 (Same Wi-Fi)")
   ]
   for rect, label in buttons:
     color = (
@@ -45,3 +48,4 @@ def draw(screen, font, title_font, mouse_pos):
             rect.centery - text_surf.get_height() // 2,
         ),
     )
+btn_multi = pygame.Rect(settings.WIDTH // 2 - 150, 480, 300, 60)

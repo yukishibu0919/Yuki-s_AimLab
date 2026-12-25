@@ -3,6 +3,7 @@ import pygame
 from scenes import home, result, settings_menu
 from scenes.game import GameScene
 import settings
+from scenes.multiplayer import MultiplayerScene
 
 pygame.init()
 screen = pygame.display.set_mode((settings.WIDTH, settings.HEIGHT))
@@ -15,6 +16,7 @@ title_font = pygame.font.SysFont(None, 64)
 async def main():
   state = "home"
   current_game = None
+  current_multi = None
   last_mode_name = "Fullscreen"
   last_play_area = settings.FULLSCREEN_AREA
 
@@ -25,8 +27,12 @@ async def main():
     mouse_pos = pygame.mouse.get_pos()
 
     # プレイ中だけ標準のマウスカーソルを隠す
-    pygame.mouse.set_visible(state != "playing")
-
+    is_aiming = state == "playing" or (
+        state == "multi"
+        and current_multi is not None
+        and current_multi.phase == "playing"
+    )
+    pygame.mouse.set_visible(not is_aiming)
     for event in pygame.event.get():
       if event.type == pygame.QUIT:
         running = False
@@ -41,6 +47,9 @@ async def main():
             state = "playing"
           elif action == "settings":
             state = "settings"
+          elif action == "multi":
+            current_multi = MultiplayerScene()
+            state = "multi"
 
       elif state == "settings":
         action = settings_menu.handle_event(event, mouse_pos)
@@ -49,6 +58,10 @@ async def main():
 
       elif state == "playing" and current_game is not None:
         action = current_game.handle_event(event)
+        if action == "home":
+          state = "home"
+      elif state == "multi" and current_multi is not None:
+        action = current_multi.handle_event(event, mouse_pos)
         if action == "home":
           state = "home"
 
@@ -66,6 +79,8 @@ async def main():
 
     elif state == "settings":
       settings_menu.draw(screen, font, title_font, mouse_pos)
+    elif state == "multi" and current_multi is not None:
+      current_multi.draw(screen, font, title_font, mouse_pos)
 
     elif state == "playing" and current_game is not None:
       if current_game.get_remaining_time() == 0:
