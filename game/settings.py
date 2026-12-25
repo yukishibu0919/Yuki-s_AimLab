@@ -1,10 +1,8 @@
 import pygame
 
-# 画面サイズ
 WIDTH, HEIGHT = 800, 600
 FPS = 60
 
-# 色の定義
 BG_COLOR = (30, 30, 40)
 AREA_BG_COLOR = (40, 42, 54)
 BORDER_COLOR = (100, 100, 120)
@@ -14,11 +12,9 @@ SUB_TEXT_COLOR = (180, 180, 200)
 BUTTON_COLOR = (50, 55, 70)
 BUTTON_HOVER = (70, 80, 105)
 
-# ゲームバランス
 TARGET_RADIUS = 30
 NUM_TARGETS = 3
 GAME_DURATION = 30
 
-# プレイエリアの定義
 FULLSCREEN_AREA = pygame.Rect(20, 60, WIDTH - 40, HEIGHT - 80)
 WINDOW_AREA = pygame.Rect(WIDTH // 2 - 200, HEIGHT // 2 - 140, 400, 300)

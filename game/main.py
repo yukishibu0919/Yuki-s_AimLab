@@ -47,7 +47,6 @@ async def main():
         elif action == "home":
           state = "home"
 
-    # 画面描画
     if state == "home":
       home.draw(screen, font, title_font, mouse_pos)
 

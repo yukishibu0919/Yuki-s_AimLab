@@ -22,7 +22,6 @@ class GameScene:
     return max(0, settings.GAME_DURATION - elapsed)
 
   def handle_event(self, event, mouse_pos):
-    """'home' または 'gameover' を返して画面遷移を伝える"""
     if event.type == pygame.KEYDOWN and event.key == pygame.K_m:
       return "home"
 
@@ -41,17 +40,14 @@ class GameScene:
   def draw(self, screen, font):
     remaining_time = self.get_remaining_time()
 
-    # プレイエリアを描画
     pygame.draw.rect(screen, settings.AREA_BG_COLOR, self.play_area)
     pygame.draw.rect(screen, settings.BORDER_COLOR, self.play_area, 2)
 
-    # 的を描画
     for tx, ty in self.targets:
       pygame.draw.circle(
           screen, settings.TARGET_COLOR, (tx, ty), settings.TARGET_RADIUS
       )
 
-    # UIを描画
     accuracy = utils.calc_accuracy(self.hits, self.clicks)
     ui_text = font.render(
         f"[{self.mode_name}]  Score: {self.score}   Time:"

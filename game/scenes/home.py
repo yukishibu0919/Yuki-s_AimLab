@@ -6,7 +6,6 @@ btn_fullscreen = pygame.Rect(settings.WIDTH // 2 - 150, 350, 300, 60)
 
 
 def handle_event(event, mouse_pos):
-  """ボタンが押されたら選んだモード名を返す"""
   if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
     if btn_window.collidepoint(mouse_pos):
       return ("Window", settings.WINDOW_AREA)
